@@ -1,6 +1,7 @@
 Settings = {}
 
 local SETTINGS_FILE = "settings.json"
+local defaultTimeZone = 1 -- Central European Time (CET)
 
 local store = {}
 
@@ -46,6 +47,10 @@ function Settings.setLastPattern(pattern)
     store.lastPattern = pattern
     save()
   end
+end
+
+function Settings.getTimeZone()
+  return store.timeZone or defaultTimeZone
 end
 
 Settings.init()
